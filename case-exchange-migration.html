@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Migração Exchange para Microsoft 365 — Trintech Consultoria em TI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0e17;
+    --bg-2: #0d1320;
+    --surface: #121826;
+    --surface-2: #182034;
+    --border: rgba(232,230,223,0.09);
+    --border-strong: rgba(232,230,223,0.16);
+    --gold: #c9a227;
+    --gold-light: #e6c65c;
+    --teal: #2dd4bf;
+    --text: #e8e6df;
+    --text-muted: #92a0b3;
+    --text-dim: #5b6478;
+    --serif: 'Source Serif 4', Georgia, serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 32px;}
+
+  ::selection{background:var(--gold); color:#0a0e17;}
+
+  /* background texture */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(232,230,223,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,230,223,0.025) 1px, transparent 1px);
+    background-size:64px 64px;
+    pointer-events:none;
+    z-index:0;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black, transparent 70%);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(10,14,23,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; max-width:1160px; margin:0 auto;
+  }
+  .logo-mark{display:flex; align-items:center; gap:12px;}
+  .logo-word{
+    font-family:var(--serif); font-size:21px; font-weight:700; letter-spacing:0.5px;
+    text-transform:uppercase;
+  }
+  .logo-word .brand-trin{
+    background:linear-gradient(180deg, #ffffff 10%, #c7ccd6 55%, #8b93a0 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .logo-word .brand-tech{
+    background:linear-gradient(180deg, #f6dfa0 0%, #d4af37 45%, #9c7a1e 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .logo-sub{font-family:var(--mono); font-size:9px; letter-spacing:2.5px; color:var(--text-dim); text-transform:uppercase; margin-top:1px;}
+
+  .nav-links{display:flex; gap:36px; align-items:center;}
+  .nav-links a{font-size:14px; color:var(--text-muted); transition:color .2s;}
+  .nav-links a:hover{color:var(--gold-light);}
+  .nav-cta{
+    font-size:13px; font-weight:600; padding:10px 20px;
+    border:1px solid var(--gold); border-radius:2px;
+    color:var(--gold-light) !important;
+    transition:all .2s;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--gold); color:var(--bg) !important;}
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; z-index:1;
+    padding:110px 0 90px;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:64px; align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:11px; letter-spacing:3px; color:var(--gold);
+    text-transform:uppercase; display:flex; align-items:center; gap:10px; margin-bottom:24px;
+  }
+  .eyebrow::before{content:""; width:28px; height:1px; background:var(--gold);}
+  h1.hero-title{
+    font-family:var(--serif); font-weight:600; font-size:clamp(32px,4.4vw,52px);
+    line-height:1.12; letter-spacing:-0.5px; margin-bottom:24px;
+  }
+  h1.hero-title .hl{color:var(--gold-light); font-style:italic;}
+  .hero-sub{
+    font-size:16.5px; color:var(--text-muted); max-width:520px; margin-bottom:36px;
+  }
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--gold); color:#0a0e17; font-weight:700; font-size:14px;
+    padding:14px 28px; border-radius:2px; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(201,162,39,0.25);}
+  .btn-ghost{
+    border:1px solid var(--border-strong); color:var(--text); font-weight:600; font-size:14px;
+    padding:14px 28px; border-radius:2px; transition:border-color .2s, color .2s;
+  }
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-light);}
+
+  /* blueprint diagram */
+  .blueprint{
+    position:relative; background:var(--surface);
+    border:1px solid var(--border); border-radius:4px;
+    padding:28px 26px 22px;
+  }
+  .blueprint-label{
+    font-family:var(--mono); font-size:10px; letter-spacing:2px; color:var(--text-dim);
+    text-transform:uppercase; margin-bottom:18px; display:flex; justify-content:space-between;
+  }
+  .bp-band{
+    position:relative;
+    border:1px dashed var(--border-strong);
+    border-radius:3px;
+    padding:14px 16px;
+    margin-bottom:0;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .bp-band + .bp-band{ border-top:none; }
+  .bp-band:nth-child(1){ border-top-left-radius:3px; border-top-right-radius:3px; }
+  .bp-connector{ height:20px; width:1px; background:repeating-linear-gradient(to bottom, var(--border-strong) 0 3px, transparent 3px 6px); margin-left:20px;}
+  .bp-name{font-family:var(--serif); font-size:15px; font-weight:600;}
+  .bp-desc{font-family:var(--mono); font-size:10.5px; color:var(--text-dim); margin-top:3px;}
+  .bp-tick{font-family:var(--mono); font-size:10px; color:var(--gold); border:1px solid var(--border-strong); padding:3px 8px; border-radius:20px;}
+
+  /* ---------- SECTION SHARED ---------- */
+  section{position:relative; z-index:1; padding:88px 0;}
+  .section-head{margin-bottom:56px; max-width:640px;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  h2.section-title{font-family:var(--serif); font-size:clamp(26px,3vw,36px); font-weight:600; letter-spacing:-0.3px; margin-bottom:16px;}
+  .section-desc{color:var(--text-muted); font-size:15.5px;}
+  .divider{height:1px; background:var(--border); border:none;}
+
+  /* SOBRE */
+  .sobre{background:var(--bg-2);}
+  .sobre-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;}
+  .sobre-text p{color:var(--text-muted); font-size:15.5px; margin-bottom:18px;}
+  .sobre-text strong{color:var(--text); font-weight:600;}
+  .name-origin{
+    font-family:var(--mono); font-size:12.5px; color:var(--gold-light); background:var(--surface);
+    border:1px solid var(--border); padding:14px 18px; border-radius:3px; margin-top:8px;
+  }
+  .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:4px; overflow:hidden;}
+  .stat{background:var(--surface); padding:28px 24px;}
+  .stat-num{font-family:var(--serif); font-size:34px; font-weight:600; color:var(--gold-light);}
+  .stat-label{font-family:var(--mono); font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-top:6px;}
+
+  /* ATUACAO cards */
+  .cards-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:4px; overflow:hidden;}
+  .card{background:var(--surface); padding:32px 28px; transition:background .25s;}
+  .card:hover{background:var(--surface-2);}
+  .card-index{font-family:var(--mono); font-size:11px; color:var(--gold); margin-bottom:16px;}
+  .card-title{font-family:var(--serif); font-size:18px; font-weight:600; margin-bottom:10px;}
+  .card-desc{font-size:14px; color:var(--text-muted);}
+
+  /* METODOLOGIA */
+  .metodologia{background:var(--bg-2);}
+  .pdca-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .pdca-step{border:1px solid var(--border); border-radius:4px; padding:26px 22px; position:relative; background:var(--surface);}
+  .pdca-letter{font-family:var(--serif); font-size:30px; color:var(--gold); font-weight:700; margin-bottom:14px;}
+  .pdca-title{font-weight:700; font-size:14.5px; margin-bottom:8px; letter-spacing:0.3px;}
+  .pdca-desc{font-size:13px; color:var(--text-muted);}
+  .frameworks-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:40px;}
+  .fw-chip{font-family:var(--mono); font-size:12px; padding:8px 16px; border:1px solid var(--border-strong); border-radius:20px; color:var(--text-muted);}
+
+  /* FUNDADOR */
+  .fundador-grid{display:grid; grid-template-columns:340px 1fr; gap:56px; align-items:start;}
+  .founder-photo-wrap{position:relative;}
+  .founder-photo{
+    border-radius:4px; border:1px solid var(--border-strong); filter:grayscale(15%) contrast(1.05);
+  }
+  .founder-tag{
+    position:absolute; bottom:-18px; left:-18px; background:var(--gold); color:var(--bg);
+    padding:12px 18px; border-radius:3px; font-family:var(--mono); font-size:11px; font-weight:700;
+    letter-spacing:1px; text-transform:uppercase; box-shadow:0 12px 28px rgba(0,0,0,0.4);
+  }
+  .founder-name{font-family:var(--serif); font-size:28px; font-weight:600; margin-bottom:4px;}
+  .founder-role{color:var(--gold-light); font-size:14px; font-family:var(--mono); margin-bottom:24px; letter-spacing:0.5px;}
+  .founder-bio p{color:var(--text-muted); font-size:15px; margin-bottom:16px;}
+  .founder-companies{display:flex; flex-wrap:wrap; gap:10px; margin:24px 0;}
+  .company-chip{font-size:12px; border:1px solid var(--border); padding:7px 14px; border-radius:20px; color:var(--text-dim);}
+  .cert-list{margin-top:28px; padding-top:24px; border-top:1px solid var(--border);}
+  .cert-list-title{font-family:var(--mono); font-size:11px; letter-spacing:2px; color:var(--text-dim); text-transform:uppercase; margin-bottom:14px;}
+  .cert-items{display:grid; grid-template-columns:1fr 1fr; gap:10px 24px;}
+  .cert-item{font-size:13.5px; color:var(--text-muted); display:flex; gap:8px;}
+  .cert-item::before{content:"—"; color:var(--gold);}
+  .founder-links{margin-top:28px; display:flex; gap:14px;}
+
+  /* CASES */
+  .cases{background:var(--bg-2);}
+  .cases .section-head{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;}
+  .see-all{font-family:var(--mono); font-size:12.5px; color:var(--gold-light); white-space:nowrap; border-bottom:1px solid var(--gold-light); padding-bottom:2px;}
+  .case-list{display:flex; flex-direction:column; border-top:1px solid var(--border);}
+  .case-item{
+    display:grid; grid-template-columns:120px 1fr auto; gap:32px; align-items:center; padding:30px 0; border-bottom:1px solid var(--border);
+    transition:padding-left .25s, background .25s; cursor:pointer;
+  }
+  .case-item:hover{padding-left:14px; background:rgba(201,162,39,0.04);}
+  .case-tag{font-family:var(--mono); font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:1px; padding-top:4px;}
+  .case-title{font-family:var(--serif); font-size:19px; font-weight:600; margin-bottom:8px;}
+  .case-desc{font-size:14.5px; color:var(--text-muted); max-width:640px;}
+  .case-arrow{font-family:var(--mono); font-size:13px; color:var(--text-dim); transition:color .25s, transform .25s;}
+  .case-item:hover .case-arrow{color:var(--gold-light); transform:translateX(4px);}
+
+  /* DIFERENCIAIS */
+  .dif-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .dif-item{display:flex; gap:16px; padding:22px 0; border-bottom:1px solid var(--border);}
+  .dif-num{font-family:var(--mono); color:var(--gold); font-size:13px; padding-top:2px;}
+  .dif-title{font-weight:600; font-size:15px; margin-bottom:4px;}
+  .dif-desc{font-size:13.5px; color:var(--text-muted);}
+
+  /* CONTATO */
+  .contato{background:var(--bg-2);}
+  .contato-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;}
+  .contato-title{font-family:var(--serif); font-size:clamp(28px,3.4vw,40px); font-weight:600; line-height:1.2; margin-bottom:20px;}
+  .contato-title .hl{color:var(--gold-light); font-style:italic;}
+  .contact-card{background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:32px;}
+  .contact-row{display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--border); font-size:14px;}
+  .contact-row:last-child{border-bottom:none;}
+  .contact-label{color:var(--text-dim); font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:1px; padding-top:2px;}
+  .contact-value{text-align:right; color:var(--text); font-weight:500;}
+  .contact-value a:hover{color:var(--gold-light);}
+
+  footer{
+    padding:36px 0; border-top:1px solid var(--border); text-align:center;
+    font-family:var(--mono); font-size:11.5px; color:var(--text-dim); letter-spacing:0.5px;
+  }
+
+  /* reveal animation */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .hero-grid, .sobre-grid, .fundador-grid, .contato-grid{grid-template-columns:1fr;}
+    .cards-grid{grid-template-columns:1fr 1fr;}
+    .pdca-grid{grid-template-columns:1fr 1fr;}
+    .dif-grid{grid-template-columns:1fr;}
+    .case-item{grid-template-columns:1fr; gap:8px;}
+    .founder-photo-wrap{max-width:280px;}
+  }
+  @media (max-width:560px){
+    .wrap, nav{padding-left:20px; padding-right:20px;}
+    .cards-grid{grid-template-columns:1fr;}
+    .pdca-grid{grid-template-columns:1fr;}
+    .stat-grid{grid-template-columns:1fr;}
+    .cert-items{grid-template-columns:1fr;}
+    .hero{padding:70px 0 60px;}
+    section{padding:64px 0;}
+  }
+</style><style>
+  .case-hero{padding:56px 0 20px;}
+  .breadcrumb{font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-bottom:28px;}
+  .breadcrumb a{color:var(--gold-light);}
+  .case-header{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:20px; border-bottom:1px solid var(--border); padding-bottom:36px;}
+  .case-meta{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;}
+  .meta-chip{font-family:var(--mono); font-size:11px; border:1px solid var(--border-strong); padding:6px 12px; border-radius:20px; color:var(--text-muted);}
+  .status-badge{background:rgba(45,212,191,0.12); color:var(--teal); border:1px solid rgba(45,212,191,0.35); padding:7px 16px; border-radius:20px; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:1px; white-space:nowrap;}
+  .case-title-main{font-family:var(--serif); font-size:clamp(28px,3.6vw,42px); font-weight:600; line-height:1.15; max-width:760px; margin-bottom:6px;}
+  .case-client{font-family:var(--mono); font-size:13px; color:var(--gold-light); letter-spacing:0.5px;}
+  .case-block{padding:44px 0; border-bottom:1px solid var(--border);}
+  .case-block:last-of-type{border-bottom:none;}
+  .block-label{font-family:var(--mono); font-size:11px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; margin-bottom:16px;}
+  .block-title{font-family:var(--serif); font-size:24px; font-weight:600; margin-bottom:18px;}
+  .block-text{color:var(--text-muted); font-size:15.5px; max-width:760px;}
+  .action-list{margin-top:8px; display:flex; flex-direction:column; gap:14px; max-width:760px;}
+  .action-item{display:flex; gap:14px; font-size:14.5px; color:var(--text-muted);}
+  .action-item::before{content:"→"; color:var(--gold); flex-shrink:0;}
+  .result-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:8px; max-width:760px;}
+  .result-item{background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:20px 22px; font-size:14.5px; color:var(--text);}
+  .case-frameworks{display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;}
+  .case-nav-footer{display:flex; justify-content:space-between; align-items:center; padding:48px 0; flex-wrap:wrap; gap:20px;}
+  @media (max-width:700px){
+    .result-grid{grid-template-columns:1fr;}
+    .case-header{flex-direction:column;}
+  }
+</style>
+
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="index.html" class="logo-mark">
+      <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ttGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f6dfa0"/>
+            <stop offset="50%" stop-color="#d4af37"/>
+            <stop offset="100%" stop-color="#9c7a1e"/>
+          </linearGradient>
+          <linearGradient id="ttSilver" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#9aa1ac"/>
+          </linearGradient>
+        </defs>
+        <polygon points="19,2 34,10.5 34,27.5 19,36 4,27.5 4,10.5" stroke="url(#ttGold)" stroke-width="1.6" fill="none"/>
+        <path d="M9 14 L17 14 M13 14 L13 24" stroke="url(#ttSilver)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M21 14 L29 14 M25 14 L25 24" stroke="url(#ttGold)" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="logo-word"><span class="brand-trin">Trin</span><span class="brand-tech">tech</span></div>
+        <div class="logo-sub">Consultoria em TI</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#sobre">Sobre</a>
+      <a href="index.html#atuacao">Atuação</a>
+      <a href="index.html#metodologia">Metodologia</a>
+      <a href="index.html#fundador">Fundador</a>
+      <a href="cases.html">Cases</a>
+      <a href="https://wa.me/5511961477157" target="_blank" rel="noopener" class="nav-cta">Agendar diagnóstico inicial</a>
+    </div>
+  </nav>
+</header>
+
+
+<section class="case-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Trintech</a> / <a href="cases.html">Cases</a> / Migração Exchange para Microsoft 365</div>
+    <div class="case-header reveal in">
+      <div>
+        <div class="case-meta">
+      <span class="meta-chip">Cliente corporativo</span>
+      <span class="meta-chip">Atuação em Operações de TI</span>
+    </div>
+        <h1 class="case-title-main">Migração Exchange para Microsoft 365</h1>
+        <div class="case-client">Transformação Digital</div>
+      </div>
+      <div class="status-badge">Concluído</div>
+    </div>
+  </div>
+</section>
+
+<section class="case-block">
+  <div class="wrap reveal">
+    <div class="block-label">Desafio</div>
+    <div class="block-title">O contexto do cliente</div>
+    <p class="block-text">Modernizar a plataforma de comunicação corporativa — e-mail, agenda e colaboração — sem interromper serviços em uso diário por toda a empresa.</p>
+  </div>
+</section>
+
+<section class="case-block">
+  <div class="wrap reveal">
+    <div class="block-label">Ação</div>
+    <div class="block-title">O que a Trintech estruturou</div>
+    <div class="action-list">
+      <div class="action-item">Liderança da migração de domínio e servidor Exchange para o Microsoft 365.</div>
+<div class="action-item">Planejamento de janelas de migração e testes de continuidade de serviço.</div>
+<div class="action-item">Comunicação e suporte direto aos usuários durante a transição.</div>
+    </div>
+  </div>
+</section>
+
+<section class="case-block">
+  <div class="wrap reveal">
+    <div class="block-label">Resultado</div>
+    <div class="block-title">O que mudou na prática</div>
+    
+    <div class="result-grid">
+      <div class="result-item">Comunicação corporativa modernizada, sem interrupção de serviços.</div>
+<div class="result-item">Base de colaboração em nuvem estabelecida para a empresa.</div>
+    </div>
+    <div class="case-frameworks">
+      <span class="meta-chip">Transformação Digital</span>
+<span class="meta-chip">Gestão de Mudanças</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="case-nav-footer reveal">
+      <a href="case-catupiry-governanca.html" class="btn-ghost">← Case anterior</a>
+      <a href="https://wa.me/5511961477157" target="_blank" rel="noopener" class="btn-primary">Falar sobre um projeto assim →</a>
+      <a href="case-trackfield-governanca.html" class="btn-ghost">Próximo case →</a>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  TRINTECH CONSULTORIA EM TI LTDA &middot; CNPJ 68.069.745/0001-40 &middot; S&atilde;o Paulo &mdash; SP, Brasil
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
